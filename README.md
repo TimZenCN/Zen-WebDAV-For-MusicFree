@@ -1,6 +1,6 @@
-# MusicFree WebDAV
+# Zen-WebDAV-For-MusicFree
 
-MusicFree WebDAV 是独立的自托管服务。把同一个地址填入各设备 MusicFree 的 WebDAV 设置，手动上传后，服务将新歌单和新曲目加入统一备份。网页可查看曲库、新建或改名歌单，以及在选中歌单中添加、编辑和删除曲目。
+Zen-WebDAV-For-MusicFree 是为 MusicFree 提供 WebDAV 备份合并的独立自托管服务。把同一个地址填入各设备的 WebDAV 设置，手动上传后，服务将新歌单和新曲目加入统一备份。网页可查看曲库、新建或改名歌单，以及在选中歌单中添加、编辑和删除曲目。
 
 | 入口 | 用途 |
 | --- | --- |
