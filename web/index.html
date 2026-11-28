@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MusicFree 曲库</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap top"><h1>MusicFree 曲库</h1><span id="revision"></span></div></header>
+  <main class="wrap">
+    <section class="toolbar" aria-label="歌单管理">
+      <label>歌单 <select id="sheets"></select></label>
+      <button id="new-sheet" class="secondary">新建歌单</button>
+      <button id="rename-sheet" class="secondary" disabled>改名</button>
+      <button id="reload" class="secondary">刷新</button>
+      <button id="upload-backup" class="secondary" disabled>上传 JSON</button>
+      <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      <a id="download-backup" class="button-link" href="/api/backup" download="MusicFreeBackup.json" hidden>下载备份</a>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section class="library" aria-label="歌曲">
+      <div class="toolbar list-tools">
+        <input id="search" type="search" aria-label="搜索歌曲" placeholder="搜索歌名、歌手、专辑">
+        <span id="count"></span>
+        <button id="new-song" disabled>添加歌曲</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">歌名</th><th scope="col">歌手</th><th scope="col">专辑</th><th scope="col">来源</th><th scope="col">操作</th></tr></thead>
+          <tbody id="songs"></tbody>
+        </table>
+      </div>
+      <p id="empty" hidden></p>
+    </section>
+  </main>
+  <dialog id="editor">
+    <form id="editor-form">
+      <h2 id="editor-title"></h2>
+      <div id="fields"></div>
+      <p id="dialog-error" role="alert"></p>
+      <div class="actions"><button type="button" id="cancel" class="secondary">取消</button><button id="save">确认</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

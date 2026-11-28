@@ -1,0 +1,39 @@
+:root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #101513; color: #e8efea; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(1100px, 93vw); margin-inline: auto; }
+header { border-bottom: 1px solid #304039; background: #151e19; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; }
+h1, h2 { margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(1.45rem, 3vw, 2rem); }
+h2 { font-size: 1.25rem; }
+main { padding-block: 1.6rem; }
+.toolbar, .actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.library { border: 1px solid #304039; border-radius: 12px; background: #151e19; overflow: hidden; }
+.list-tools { padding: 1rem; }
+.list-tools > button { margin-inline-start: auto; }
+button, input, select { font: inherit; border-radius: 6px; padding: .45rem .65rem; }
+button { cursor: pointer; border: 1px solid transparent; background: #a7eac4; color: #122218; }
+button.secondary, button.danger { background: transparent; border-color: #51645a; color: #e8efea; }
+.button-link { color: inherit; border: 1px solid #51645a; border-radius: 6px; padding: .45rem .65rem; text-decoration: none; }
+.button-link:hover { background: #21332a; }
+button.danger { color: #ffb3ac; }
+button:disabled { cursor: default; opacity: .45; }
+:focus-visible { outline: 2px solid #a7eac4; outline-offset: 2px; }
+input, select { background: #101513; color: inherit; border: 1px solid #51645a; }
+select { max-width: min(400px, 77vw); margin-inline-start: .5rem; }
+input[type="search"] { width: min(100%, 22rem); }
+#revision, #count { color: #b4c8bb; }
+#message, #dialog-error { min-height: 1.4rem; color: #ffd099; margin-block: .6rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .65rem 1rem; border-top: 1px solid #304039; }
+th { color: #b4c8bb; background: #1a2820; }
+td:last-child { white-space: nowrap; }
+td button { margin-inline-end: .35rem; }
+#empty { padding: 0 1rem 1rem; }
+dialog { width: min(28rem, 92vw); background: #18251d; color: inherit; border: 1px solid #51645a; padding: 1.3rem; border-radius: 12px; }
+dialog::backdrop { background: #000a; }
+#fields label { display: grid; gap: .25rem; margin-top: .75rem; }
+#fields input { width: 100%; }
+.actions { justify-content: flex-end; }

@@ -1,0 +1,11 @@
+services:
+  renew:
+    image: certbot/certbot:v5.6.0
+    entrypoint:
+      - /bin/sh
+      - -c
+      - 'while :; do certbot renew --quiet --config-dir /tls/letsencrypt; sleep 28800; done'
+    volumes:
+      - ./tls:/tls
+      - "${ACME_WEBROOT:?ACME_WEBROOT is required}:/challenge"
+    restart: unless-stopped

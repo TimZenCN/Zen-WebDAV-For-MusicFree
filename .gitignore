@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.local/
+data/
+tls/
+backups/
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+*.tgz
+MusicFreeBackup*.json
+backup.json

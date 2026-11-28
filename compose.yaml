@@ -1,0 +1,19 @@
+services:
+  musicfree:
+    build: .
+    environment:
+      ADMIN_USER: "${ADMIN_USER:-music-admin}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?ADMIN_PASSWORD is required}"
+      DAV_USER: "${DAV_USER:-music-dav}"
+      DAV_PASSWORD: "${DAV_PASSWORD:?DAV_PASSWORD is required}"
+      TLS_CERT: "${TLS_CERT:-}"
+      TLS_KEY: "${TLS_KEY:-}"
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${HOST_PORT:-18443}:8080"
+    volumes:
+      - ./data:/data
+      - ./tls:/tls:ro
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

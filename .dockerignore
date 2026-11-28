@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+.local
+data
+tls
+backups
+__pycache__
+*.tgz
+*.db*
+*.sqlite*
+*.pem
+*.key
+MusicFreeBackup*.json
+backup.json
