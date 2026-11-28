@@ -13,11 +13,19 @@ from xml.etree import ElementTree as XML
 
 from merge import edit_song, encode, export
 from storage import Paused, current, initialize, publish, transaction, upload
+from title_cleanup import apply_review, candidates
 
 COLLECTION = "/MusicFree"
 BACKUP = COLLECTION + "/MusicFreeBackup.json"
 MAX_BODY = int(os.getenv("MAX_BODY", str(32 * 1024 * 1024)))
 STATIC = Path(__file__).with_name("web")
+ADMIN_FILES = {
+    "/": ("index.html", "text/html"),
+    "/cleanup": ("cleanup.html", "text/html"),
+    "/app.js": ("app.js", "text/javascript"),
+    "/cleanup.js": ("cleanup.js", "text/javascript"),
+    "/style.css": ("style.css", "text/css"),
+}
 DAV = ("DAV_USER", "DAV_PASSWORD")
 ADMIN = ("ADMIN_USER", "ADMIN_PASSWORD")
 
@@ -116,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(200, b'{"status":"ok"}')
             elif path == "/" and method in ("PROPFIND", "OPTIONS"):
                 self.dav(path, method)
-            elif path in ("/", "/app.js", "/style.css", "/api/library", "/api/song", "/api/sheet", "/api/backup"):
+            elif path in ADMIN_FILES or path in ("/api/library", "/api/song", "/api/sheet", "/api/backup", "/api/title-cleanup"):
                 self.admin(path, method)
             elif path in (COLLECTION, BACKUP) or (path == "/dav" or path.startswith("/dav/")):
                 self.dav(path, method)
@@ -192,10 +200,8 @@ class Handler(BaseHTTPRequestHandler):
     def admin(self, path, method):
         if not self.authenticated(ADMIN, "MusicFree Admin"):
             return
-        if method in ("GET", "HEAD") and path in ("/", "/app.js", "/style.css"):
-            files = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
-                     "/style.css": ("style.css", "text/css")}
-            name, content_type = files[path]
+        if method in ("GET", "HEAD") and path in ADMIN_FILES:
+            name, content_type = ADMIN_FILES[path]
             self.reply(200, (STATIC / name).read_bytes(), content_type + "; charset=utf-8")
             return
         if path == "/api/library" and method in ("GET", "HEAD"):
@@ -207,13 +213,20 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/backup":
             self.admin_backup(method)
             return
-        if method != "POST" or path not in ("/api/song", "/api/sheet"):
+        if path == "/api/title-cleanup" and method in ("GET", "HEAD"):
+            with transaction(False) as db:
+                version, raw, *_ = current(db)
+                paused = bool(db.execute("SELECT value FROM settings WHERE key='paused'").fetchone()[0])
+            self.reply(200, encode({"version": version, "paused": paused, "items": candidates(json.loads(raw))}))
+            return
+        if method != "POST" or path not in ("/api/song", "/api/sheet", "/api/title-cleanup"):
             raise Failure(405, "请求方法不受支持")
         if self.headers.get("X-MusicFree-Admin") != "1" or self.headers.get_content_type() != "application/json":
             raise Failure(403, "管理请求须由页面提交")
         data = json.loads(self.body())
         if not isinstance(data, dict):
             raise Failure(422, "请求内容无效")
+        result = {}
         with transaction() as db:
             if db.execute("SELECT value FROM settings WHERE key='paused'").fetchone()[0]:
                 raise Paused()
@@ -223,6 +236,9 @@ class Handler(BaseHTTPRequestHandler):
             state = json.loads(raw)
             if path == "/api/sheet":
                 operation = edit_sheet(state, data)
+            elif path == "/api/title-cleanup":
+                result["updated"] = apply_review(state, data.get("items"))
+                operation = "title-cleanup"
             else:
                 operation = data.get("operation")
                 if not isinstance(data.get("sheet"), str) or (operation != "add" and not isinstance(data.get("key"), str)):
@@ -232,7 +248,7 @@ class Handler(BaseHTTPRequestHandler):
                 version = publish(db, state, f"admin:{operation}")
                 db.execute("INSERT INTO events(version,actor,conflicts) VALUES (?,?,?)",
                            (version, os.environ[ADMIN[0]], b"[]"))
-        self.reply(200, encode({"version": version}))
+        self.reply(200, encode({"version": version, **result}))
 
     def admin_backup(self, method):
         if method in ("GET", "HEAD"):

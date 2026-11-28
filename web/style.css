@@ -37,3 +37,9 @@ dialog::backdrop { background: #000a; }
 #fields label { display: grid; gap: .25rem; margin-top: .75rem; }
 #fields input { width: 100%; }
 .actions { justify-content: flex-end; }
+.review-tools { padding: .75rem 1rem; }
+.review-table { min-width: 660px; }
+.review-table small { display: block; color: #b4c8bb; margin-top: .25rem; }
+.review-table input:not([type="checkbox"]) { width: 100%; min-width: 12rem; }
+.review-table td:nth-child(2) { width: 34%; overflow-wrap: anywhere; }
+.review-table td:nth-child(3) { width: 28%; }

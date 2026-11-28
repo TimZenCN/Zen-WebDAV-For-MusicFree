@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>歌名清洗 · MusicFree 曲库</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/cleanup.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap top"><h1>歌名清洗</h1><a class="button-link" href="/">返回曲库</a></div></header>
+  <main class="wrap">
+    <p>对照原名和建议名。可以先改建议名，再通过单条或批量通过勾选项。</p>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section class="library" aria-label="待确认的歌名">
+      <div class="toolbar review-tools">
+        <input id="search" type="search" aria-label="搜索歌名、歌手或歌单" placeholder="搜索歌名、歌手或歌单">
+        <button id="select-results" class="secondary" disabled>勾选全部匹配项</button>
+        <button id="clear-selection" class="secondary" disabled>清空勾选</button>
+        <button id="reload" class="secondary">重新扫描</button>
+        <button id="approve" disabled>批量通过</button>
+      </div>
+      <div class="toolbar review-tools" id="summary" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table class="review-table">
+          <thead><tr><th scope="col">勾选</th><th scope="col">原歌名</th><th scope="col">建议歌名</th><th scope="col">依据</th><th scope="col">操作</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p id="empty" hidden></p>
+      <div class="toolbar review-tools">
+        <button id="previous" class="secondary" disabled>上一页</button>
+        <span id="page-number"></span>
+        <button id="next" class="secondary" disabled>下一页</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
